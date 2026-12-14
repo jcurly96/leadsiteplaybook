@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.leadsiteplaybook.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.leadsiteplaybook.com/preview</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/preview</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/how-to-get-seller-leads-commercial-real-estate</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/niche-real-estate-website-for-brokers</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/rented-vs-owned-real-estate-leads</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/seo-for-commercial-real-estate-brokers</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/what-property-owners-search-before-selling</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/google-search-console-for-real-estate-websites</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/ai-for-commercial-real-estate-brokers</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/build-real-estate-website-with-ai</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.leadsiteplaybook.com/articles/real-estate-lead-generation-website-cost</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
