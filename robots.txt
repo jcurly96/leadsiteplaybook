@@ -3,4 +3,4 @@ Allow: /
 Disallow: /course
 Disallow: /unlock
 
-Sitemap: https://YOUR-COURSE-DOMAIN.com/sitemap.xml
+Sitemap: https://www.leadsiteplaybook.com/sitemap.xml
