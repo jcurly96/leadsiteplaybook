@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Site Playbook preview</title>
+<meta name="claude:search" content="Free preview of a written course on building a real estate lead-generation website: the full first module on what AI can do for a real estate business, who the course is for, and the plan and tool stack, followed by a locked list of the remaining fourteen modules and a button to buy the course or hire the team. Dark green and lime brand, sidebar course layout.">
+<meta name="description" content="Free preview: module 1 of the Lead Site Playbook, the plan and tool stack behind a real estate website that brings in seller leads from Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 61px)}
+aside{background:var(--dark);color:#d5e5da;padding:22px 14px 40px;position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto}
+aside .prog{padding:0 10px 18px}
+aside .prog b{color:#fff;font-size:15px}
+aside .meter{height:8px;background:#12382a;border-radius:99px;margin-top:8px;overflow:hidden}
+aside .meter i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
+#toc{list-style:none;margin:0;padding:0}
+#toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:9px 10px;border-radius:8px;color:#cfe0d5;text-decoration:none;font-size:15px;line-height:1.3;font-weight:600}
+#toc a:hover{background:#0c2a1d;color:#fff}
+#toc a.on{background:var(--green);color:#fff}
+#toc a .k{width:24px;height:24px;border-radius:50%;border:2px solid #2d5a45;display:grid;place-items:center;font-size:12px;font-weight:800}
+#toc a.done .k{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+#toc a.on .k{border-color:#fff}
+main{padding:clamp(24px,4vw,56px) max(4vw,16px) 80px}
+.mod{display:none;max-width:860px}
+.mod.show{display:block}
+.mod>header{margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.mod>header .num{font-weight:700;color:var(--green-ink);font-size:15px;margin-bottom:8px}
+.mod h2{font-size:clamp(24px,2.8vw,30px);margin-top:40px}
+.mod h3{margin-top:28px}
+.mod .lead{color:var(--soft)}
+.goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.goal div{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px}
+.goal b{display:block;font-size:13px;color:var(--green-ink)}
+@media(max-width:600px){.goal{grid-template-columns:minmax(0,1fr)}}
+.check{list-style:none;padding:0;margin:18px 0;background:var(--panel);border-radius:14px;padding:8px 18px}
+.check li{margin:0;border-bottom:1px solid var(--line)}
+.check li:last-child{border:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
+.check input:checked+span{text-decoration:line-through;color:var(--soft)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.pager a:hover{border-color:var(--green)}
+.pager small{display:block;color:var(--soft);font-size:14px}
+.pager b{font-size:18px}
+.pager .nx{text-align:right}
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;padding:12px max(4vw,16px)}
+  aside .prog{padding:0 0 10px}
+  #toc{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}
+  #toc li{flex:none}
+  #toc a{grid-template-columns:24px auto;white-space:nowrap}
+}
+
+/* diagram pieces */
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:24px 0}
+.chain div{flex:1 1 130px;background:var(--dark);color:#fff;border-radius:12px;padding:14px;position:relative}
+.chain div b{display:block;color:var(--lime);font-size:17px}
+.chain div span{font-size:14px;color:#b9cfc1}
+.tree{font:14px/1.7 ui-monospace,Consolas,monospace;background:var(--code);color:#cfe7d9;border-radius:var(--r);padding:16px 18px;overflow-x:auto;white-space:pre;margin:18px 0}
+.tree em{color:#8fac9b;font-style:normal}
+.tree b{color:var(--lime);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px}
+.box h4{margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin:0}
+.hl{background:#fff3a6;color:#072217;border-radius:4px;padding:0 4px;font-weight:700}
+.bars{display:grid;gap:8px;margin:18px 0}
+.bars .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.bars .t{height:22px;background:var(--panel);border-radius:6px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--green);border-radius:6px}
+.bars .r em{font-style:normal;font-weight:700;text-align:right}
+@media(max-width:560px){.bars .r{grid-template-columns:minmax(0,1fr) 4em}.bars .t{grid-column:1/-1;grid-row:2}}
+
+/* mock: google search */
+.gsearch{padding:22px;background:#fff}
+.gsearch .q{border:1px solid #dfe1e5;border-radius:24px;padding:10px 18px;box-shadow:0 1px 6px rgba(32,33,36,.18);font-size:16px;color:#202124}
+.gsearch ul{list-style:none;margin:8px 0 0;padding:0 18px}
+.gsearch li{padding:5px 0;color:#202124;font-size:15px}
+.gsearch li b{font-weight:700}
+.serp{padding:20px 22px;background:#fff;color:#202124;font-family:Arial,sans-serif}
+.serp .site{display:flex;gap:10px;align-items:center;font-size:14px}
+.serp .fav{width:28px;height:28px;border-radius:50%;background:#072217;color:#DDF28B;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.serp .u{color:#4d5156;font-size:12px}
+.serp h5{color:#1a0dab;font-size:20px;font-weight:400;margin:6px 0 2px;line-height:1.3}
+.serp p{font-size:14px;color:#4d5156;margin:0;line-height:1.5}
+
+/* mock: vs code */
+.vsc{display:grid;grid-template-columns:44px 170px minmax(0,1fr);min-height:260px}
+.vsc .act{background:#333;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:12px}
+.vsc .act i{width:22px;height:22px;border:2px solid #858585;border-radius:4px;display:block}
+.vsc .act i.on{border-color:#fff}
+.vsc .ex{background:#252526;padding:8px 0;font-size:13px;color:#ccc}
+.vsc .ex div{padding:2px 12px;white-space:nowrap}
+.vsc .ex .h{font-size:11px;font-weight:700;color:#bbb;padding-bottom:6px}
+.vsc .ex .sel{background:#37373d}
+.vsc .ed{font:13px/1.6 ui-monospace,Consolas,monospace;padding:12px 14px;overflow-x:auto;white-space:pre;color:#d4d4d4}
+.vsc .ed .tg{color:#569cd6}.vsc .ed .at{color:#9cdcfe}.vsc .ed .st{color:#ce9178}.vsc .ed .cm{color:#6a9955}
+.vsc .status{grid-column:1/-1;background:#13955E;color:#fff;font-size:12px;padding:3px 10px}
+@media(max-width:600px){.vsc{grid-template-columns:36px minmax(0,1fr)}.vsc .ex{display:none}}
+
+/* mock: generic app panes */
+.app{padding:22px;background:#fff;color:#1b2a22}
+.app h6{font-size:18px;margin:0 0 14px;font-weight:700}
+.app .fld{margin-bottom:12px}
+.app .fld span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.app .fld div{border:1px solid #d0d7de;border-radius:6px;padding:7px 10px;font-size:14px;background:#f6f8fa}
+.app .radio{display:flex;gap:16px;font-size:14px;margin:6px 0 14px;flex-wrap:wrap}
+.app .pill{display:inline-block;background:#1f883d;color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:14px}
+.app .pill.blk{background:#000}
+.app .pill.red{background:#e5483b}
+.app .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e7ece8;font-size:14px;flex-wrap:wrap}
+.app .row:last-child{border:0}
+.app .ok{color:#1f883d;font-weight:700}
+.app .muted{color:#66756c;font-size:13px}
+.app table{font-size:13px}
+.app th{background:#f6f8fa}
+.app th,.app td{border-color:#e4e8e5;padding:7px 9px}
+.gsccards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:12px}
+.gsccards div{padding:10px 12px;color:#fff;font-size:12px}
+.gsccards b{display:block;font-size:20px}
+@media(max-width:560px){.gsccards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* brand board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:14px;overflow:hidden;margin:20px 0;border:1px solid var(--line)}
+.board .sw{padding:56px 14px 14px;font-size:14px;font-weight:600}
+.board .spec{grid-column:1/-1;background:#fff;color:#072217;padding:24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.board .spec .wm{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.board .spec .wm span{color:#13955E}
+.board .fav{width:64px;height:64px;border-radius:14px;background:#072217;color:#DDF28B;display:grid;place-items:center;font-weight:800;font-size:24px;letter-spacing:-.04em}
+@media(max-width:600px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .spec{grid-template-columns:minmax(0,1fr)}}
+
+/* owner stages + question bank */
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:20px 0;border-radius:14px;overflow:hidden}
+.stages div{padding:18px;color:#fff}
+.stages div:nth-child(1){background:#0c3a27}
+.stages div:nth-child(2){background:var(--green)}
+.stages div:nth-child(3){background:var(--lime);color:var(--dark)}
+.stages span{font-size:13px;font-weight:700;opacity:.8}
+.stages b{display:block;font-size:22px}
+.stages q{display:block;font-weight:600;margin:6px 0;quotes:"\201C" "\201D"}
+.stages p{font-size:14px;margin:0;opacity:.9}
+@media(max-width:640px){.stages{grid-template-columns:minmax(0,1fr)}}
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.qtabs button{font:600 15px var(--font);min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qtabs button[aria-selected=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+:root[data-theme=dark] .qtabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qtabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--dark)}}
+.qbank{background:var(--panel);border-radius:14px;padding:20px 22px;margin:14px 0 24px}
+.qbank h3{margin-top:0}
+.qbank ul{list-style:none;padding:0;margin:0}
+.qbank li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.qbank li:last-child{border:0}
+.qbank i{font-style:normal;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;text-align:center}
+.qbank i.c{background:#0c3a27;color:#fff}
+.qbank i.s{background:var(--green);color:#fff}
+.qbank i.d{background:var(--lime);color:var(--dark)}
+.js .qbank[hidden]{display:none}
+
+/* access link bar */
+.accessbar{max-width:860px;background:var(--lime);color:var(--dark);border-radius:14px;padding:16px 18px;margin-bottom:28px;display:grid;gap:10px}
+.accessbar code{background:#fff;border-color:#c9d97a;color:var(--dark);font-size:13px}
+.accessbar .ab{display:flex;flex-wrap:wrap;gap:8px}
+.accessbar button{font:700 15px var(--font);min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--dark);background:var(--dark);color:#fff;cursor:pointer}
+.accessbar button+button{background:transparent;color:var(--dark)}
+
+/* module 1: iceberg, quote, impact, fit */
+.berg{border-radius:16px;overflow:hidden;margin:28px 0;text-align:center}
+.berg .lbl{font-weight:700;font-size:15px;margin-bottom:8px}
+.berg .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.berg .chips span{border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.berg .up{background:linear-gradient(#f4fbf6,#cfeadb);color:#072217;padding:22px 16px 0}
+.berg .up .chips span{background:#fff;border:1px solid #b9d8c6}
+.berg .peak{width:min(240px,55%);height:64px;margin:16px auto 0;background:linear-gradient(100deg,#fff 55%,#dfeee6 55%);clip-path:polygon(50% 0,60% 28%,68% 20%,100% 100%,0 100%,28% 38%,38% 44%)}
+.berg .dn{background:linear-gradient(#13955E 0,#0b5c3c 30%,#072217 100%);padding:0 12px 34px}
+.berg .mass{width:min(640px,100%);margin:0 auto;background:linear-gradient(100deg,#eaf6ef 55%,#bcdccb 55%);color:#072217;clip-path:polygon(30% 0,70% 0,88% 22%,100% 60%,86% 100%,14% 100%,0 58%,10% 24%);padding:30px 13% 46px}
+.berg .mass .chips span{background:#072217;color:#DDF28B}
+.pq{margin:28px 0;background:var(--dark);color:#eef5ef;border-radius:16px;padding:clamp(22px,4vw,34px)}
+.pq p{font-size:clamp(18px,2.2vw,22px);line-height:1.45;font-weight:600;margin:0 0 14px}
+.pq p:first-child{color:#fff;font-size:clamp(21px,2.6vw,27px);font-weight:800;line-height:1.25}
+.pq cite{display:block;font-style:normal;color:var(--lime);font-size:15px;font-weight:600}
+.impact{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:18px 0}
+.impact div{background:var(--panel);border-radius:12px;padding:18px}
+.impact p{margin:0;font-size:16px}
+.fit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin:18px 0}
+.fit div{border-radius:14px;padding:22px}
+.fit .yes{background:var(--green);color:#fff}
+.fit .yes b{color:var(--lime)}
+.fit .no{border:2px solid var(--line)}
+.fit p:last-child{margin:0}
+@media(max-width:700px){.fit{grid-template-columns:minmax(0,1fr)}}
+
+/* anatomy */
+.anat{display:grid;gap:6px;margin:20px 0}
+.anat div{border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.anat div span{font-weight:400;font-size:15px}
+.cluster{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:20px 0}
+.cluster .pil{background:var(--dark);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.cluster .pil b{color:var(--lime);display:block;font-size:19px}
+.cluster .kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.cluster .kids div{border:2px solid var(--green);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
+
+.check li{padding:12px 0 12px 32px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:14px;width:18px;height:18px;border:2px solid var(--green);border-radius:4px}
+#toc li{list-style:none}
+#toc .row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 10px;border-radius:8px;font-size:15px;line-height:1.3;font-weight:600;color:#8fac9b}
+#toc .row.on{background:var(--green);color:#fff}
+#toc .k{width:24px;height:24px;border-radius:50%;border:2px solid #2d5a45;display:grid;place-items:center;font-size:12px;font-weight:800}
+#toc .lk{font-size:12px;border:1px solid #2d5a45;border-radius:99px;padding:1px 8px}
+.paybox{margin-top:48px;background:var(--dark);color:#eef5ef;border-radius:18px;padding:clamp(22px,4vw,36px)}
+.paybox h2{color:#fff;margin-top:0}
+.paybox ol{list-style:none;padding:0;margin:18px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.paybox ol li{background:#0c2a1d;border-radius:10px;padding:10px 12px;margin:0;font-weight:600;display:flex;gap:10px}
+.paybox ol li b{color:var(--lime)}
+.paybox .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.paybox .offers div{border:2px solid #2d5a45;border-radius:12px;padding:14px 16px;color:#cfe0d5}
+.paybox .offers b{display:block;color:var(--lime);font-size:18px;margin-bottom:4px}
+@media(max-width:640px){.paybox .offers{grid-template-columns:minmax(0,1fr)}}
+.paybox .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){#toc{display:flex;overflow-x:auto;gap:6px}#toc li{flex:none}#toc .row{white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Lead Site <span>Playbook</span></a>
+    <nav>
+      <a class="hide-s" href="index.html">Course home</a>
+      <a class="btn lime" href="index.html#enroll">Unlock all 15 modules</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+<aside>
+  <div class="prog"><b>Free preview: module 1 of 15</b><a class="btn lime" href="index.html#enroll" style="margin-top:12px;min-height:40px;padding:8px 16px;font-size:15px">Unlock everything</a></div>
+  <ul id="toc">
+      <li><span class="row on"><span class="k">1</span><span>Why this works, and the plan</span><span></span></span></li>
+      <li><span class="row"><span class="k">2</span><span>Pick a niche that searches</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">3</span><span>Build the brand</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">4</span><span>Install your tools</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">5</span><span>Build the site with AI</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">6</span><span>Capture leads with Formspree</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">7</span><span>Put it on GitHub</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">8</span><span>Host it on Vercel</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">9</span><span>Buy and connect a domain</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">10</span><span>Technical SEO</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">11</span><span>Google Search Console</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">12</span><span>Articles that answer owner questions</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">13</span><span>Turn visitors into leads</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">14</span><span>Launch a second site</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+      <li><span class="row"><span class="k">15</span><span>Launch checklist and routine</span><span class="lk" aria-label="Locked">Locked</span></span></li>
+  </ul>
+</aside>
+
+<main>
+<section class="mod show" id="start" data-t="Why this works, and the plan">
+<header>
+  <div class="num">Module 1</div>
+  <h1>Use AI to bring in business, not just tidy your inbox</h1>
+  <p class="lead">Most people in real estate use AI to organise prospecting lists, draft emails, set follow-up reminders and clean up their writing. That's useful, and it's barely the start. This course shows you how to use the same tools to build a website that owners in your asset class find on Google, trust, and contact you through.</p>
+  <div class="goal"><div><b>Time</b>20 minutes reading</div><div><b>Cost</b>Nothing yet</div><div><b>You'll finish with</b>A clear picture of the payoff and the plan</div></div>
+</header>
+
+<div class="berg" aria-label="Iceberg: what most people use AI for above the water, what this course uses it for below">
+  <div class="up">
+    <div class="lbl">What most people use AI for</div>
+    <div class="chips"><span>Organising prospect lists</span><span>Drafting emails</span><span>Follow-up reminders</span><span>Tidying up writing</span></div>
+    <div class="peak"></div>
+  </div>
+  <div class="dn">
+    <div class="mass">
+      <div class="lbl">What this course uses it for</div>
+      <div class="chips"><span>Building your website</span><span>Writing the articles owners search for</span><span>Getting found on Google</span><span>Capturing seller leads</span><span>Owning your asset class online</span></div>
+    </div>
+  </div>
+</div>
+
+<blockquote class="pq">
+  <p>99% of people who use AI are only scratching the surface of what it can do. That's not because it's too complicated. It's because they haven't spent the time to learn how it works and what it's capable of.</p>
+  <p>What I've built is not rocket science. It's a simple, but not easy, guide that will help you start using AI to generate more leads in your market. Investing in AI is an investment in the future of your business.</p>
+  <cite>Jake Hulsh, BKREA</cite>
+</blockquote>
+
+<h2>What this can do for your business</h2>
+<div class="impact">
+  <div><h4>Owners find you first</h4><p>Before an owner calls anyone, they Google their question. When your article is the answer, they've already learned from you before you ever speak.</p></div>
+  <div><h4>Leads come to you</h4><p>Instead of only cold calling, you get form submissions from owners who raised their hand, with the address, the building details and their reason for asking.</p></div>
+  <div><h4>An asset that compounds</h4><p>Ads stop the day you stop paying. Every article you publish keeps working for months and years, and each one makes the next one rank faster.</p></div>
+  <div><h4>Recognised as the specialist</h4><p>A site full of expert answers about one asset class, under your name, tells owners and Google you're the person to ask.</p></div>
+  <div><h4>Tiny running costs</h4><p>The whole setup runs for less than a lunch a month. If it brings you a single listing, it has paid for itself many times over.</p></div>
+  <div><h4>A skill that carries forward</h4><p>Once you've built one site with AI, you can build the next one in a day by reusing the first one's structure for a new asset class.</p></div>
+</div>
+
+<h2>Who this is for</h2>
+<div class="fit">
+  <div class="yes">
+    <h4>Built for specialists</h4>
+    <p>You focus on a specific asset class: multifamily, mixed-use, development sites and land, industrial, retail or office. You know the questions those owners ask, and you want to be the answer when they ask Google.</p>
+    <p><b>This is the best investment you can make in your business this year.</b></p>
+  </div>
+  <div class="no">
+    <h4>Not for generalists</h4>
+    <p>If you want to be everything to everyone, this isn't for you. The whole method works because it answers specific questions for specific owners. A site that tries to cover everything ranks for nothing.</p>
+  </div>
+</div>
+
+<h2>Simple, but not easy</h2>
+<p>Nothing in this course requires you to be technical. Every step is written out, every prompt is ready to copy, and AI does the coding. What it does require is your time and your expertise:</p>
+<ul>
+  <li><strong>A focused weekend</strong> to build and launch the site</li>
+  <li><strong>About an hour per article,</strong> and a few articles a week at the start</li>
+  <li><strong>Thirty minutes a week</strong> after that to check Search Console and keep publishing</li>
+  <li><strong>Patience:</strong> Google takes weeks to months to start sending traffic. People who keep publishing through that stretch are the ones who win.</li>
+</ul>
+<p>That's the trade. A few weekends of learning now, for a lead source you own for years. The rest of this module lays out exactly what you'll build.</p>
+
+<h2>The machine, end to end</h2>
+<div class="chain">
+  <div><b>VS Code</b><span>where your files live and AI edits them</span></div>
+  <div><b>GitHub</b><span>stores every version online</span></div>
+  <div><b>Vercel</b><span>turns the files into a live website</span></div>
+  <div><b>Domain</b><span>yourname.com points at Vercel</span></div>
+  <div><b>Google</b><span>indexes pages, sends searchers</span></div>
+  <div><b>Formspree</b><span>emails you every lead</span></div>
+</div>
+<p>A visitor's journey runs the other way: an owner Googles "how to value a multifamily property", lands on your article, reads it, sees a short form offering a free valuation, fills it in, and you get an email with their address, building details and phone number. Your job is to build each stop once and then keep feeding Google helpful articles.</p>
+
+<h2>Why plain HTML instead of WordPress or Wix</h2>
+<div class="cols">
+  <div class="box"><h4>What you get</h4><ul><li>Pages load almost instantly, which Google rewards</li><li>No plugins to update, nothing to get hacked</li><li>Free or near-free hosting</li><li>AI assistants write HTML extremely well</li><li>You own every file, forever</li></ul></div>
+  <div class="box"><h4>What you give up</h4><ul><li>No drag-and-drop editor: changes are made by asking AI or editing text</li><li>No built-in blog dashboard: each article is a file</li></ul><p>Both are fine once you've done them twice. This course gets you through the first time.</p></div>
+</div>
+
+<h2>What the finished site contains</h2>
+<p>This is the layout you will build. Every site in this course follows it.</p>
+<div class="tree">my-site/
+├── <b>index.html</b>          <em>homepage + lead form</em>
+├── <b>articles.html</b>       <em>list of every article</em>
+├── articles/
+│   ├── cap-rates-guide.html
+│   ├── how-to-value-an-apartment-building.html
+│   └── …                <em>one file per article</em>
+├── css/styles.css      <em>colours, fonts, layout</em>
+├── js/script.js        <em>form steps, popup, menu</em>
+├── favicon.ico         <em>the little tab icon</em>
+├── robots.txt          <em>tells Google what to crawl</em>
+├── sitemap.xml         <em>list of every page for Google</em>
+└── vercel.json         <em>two hosting settings</em></div>
+
+<h2>Accounts you'll open (all in this course)</h2>
+<div class="tblwrap"><table class="stack">
+<thead><tr><th>Account</th><th>What for</th><th>Module</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>GitHub</td><td>Stores your site's code</td><td>4</td><td>Free</td></tr>
+<tr><td>AI assistant (Claude or ChatGPT)</td><td>Writes code and article drafts</td><td>4</td><td>About $20/month</td></tr>
+<tr><td>Formspree</td><td>Emails you form submissions</td><td>6</td><td>Free to start</td></tr>
+<tr><td>Vercel</td><td>Hosting</td><td>8</td><td>Free or $20/month</td></tr>
+<tr><td>Domain registrar</td><td>Your web address</td><td>9</td><td>About $10–20/year</td></tr>
+<tr><td>Google Search Console</td><td>Indexing and search data</td><td>11</td><td>Free</td></tr>
+</tbody></table></div>
+<div class="tip"><strong>Use one email for everything</strong><p>Sign up for every service with the same business email, and keep a password manager entry for each. When something breaks a year from now, you'll know exactly which account to log into.</p></div>
+
+<h2>A realistic timeline</h2>
+<div class="bars">
+  <div class="r"><span>Weekend 1: tools, brand, homepage</span><div class="t"><i style="width:35%"></i></div><em>Days 1–2</em></div>
+  <div class="r"><span>Form, GitHub, hosting, domain</span><div class="t"><i style="width:50%"></i></div><em>Day 3</em></div>
+  <div class="r"><span>SEO setup and Search Console</span><div class="t"><i style="width:60%"></i></div><em>Day 4</em></div>
+  <div class="r"><span>First 10 articles</span><div class="t"><i style="width:85%"></i></div><em>Week 2</em></div>
+  <div class="r"><span>Ongoing: 2–4 articles a week</span><div class="t"><i style="width:100%"></i></div><em>Weekly</em></div>
+</div>
+
+<h3>Your checklist</h3>
+<ul class="check">
+  <li>Read the whole machine diagram and understand the visitor's journey</li>
+  <li>Choose the business email you'll use for every account</li>
+  <li>Set up a password manager entry or note for the accounts list</li>
+  <li>Block out a weekend for modules 2–9</li>
+</ul>
+</section>
+
+<div class="paybox">
+  <h2>You've seen the plan. Make the jump today.</h2>
+  <p>Most people will read about AI and keep using it to tidy their inbox. The specialists who learn to use it to bring in business will own their asset class online. The next fourteen modules walk you through every account, setting, prompt and line of code, in order, with checklists you tick off as you build.</p>
+  <ol>
+    <li><b>2</b>Pick a niche that searches</li>
+    <li><b>3</b>Build the brand</li>
+    <li><b>4</b>Install your tools</li>
+    <li><b>5</b>Build the site with AI</li>
+    <li><b>6</b>Capture leads with Formspree</li>
+    <li><b>7</b>Put it on GitHub</li>
+    <li><b>8</b>Host it on Vercel</li>
+    <li><b>9</b>Buy and connect a domain</li>
+    <li><b>10</b>Technical SEO</li>
+    <li><b>11</b>Google Search Console</li>
+    <li><b>12</b>Articles that answer owner questions</li>
+    <li><b>13</b>Turn visitors into leads</li>
+    <li><b>14</b>Launch a second site</li>
+    <li><b>15</b>Launch checklist and routine</li>
+  </ol>
+  <div class="offers">
+    <div><b>$500 · build it yourself</b>All 15 modules, every prompt and template, lifetime updates, and direct contact with Jake throughout your learning.</div>
+    <div><b>$1,500 · we build it for you</b>Your site built and launched within one month, with the full course included.</div>
+  </div>
+  <div class="acts">
+    <a class="btn lime" href="index.html#enroll">Get the course for $500</a>
+    <a class="btn ghost" href="index.html#enroll">Have us build it for $1,500</a>
+  </div>
+</div>
+</main>
+</div>
+</body>
+</html>

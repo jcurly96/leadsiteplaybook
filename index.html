@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Site Playbook</title>
+<meta name="claude:search" content="Sales page for a written, step-by-step course on building a real estate lead-generation website that ranks on Google without paid ads. Shows the full system from code editor to domain, hosting, Search Console, AI-written articles and a lead form, with the curriculum, costs, FAQ and two pricing options: buy the course or hire the team to build the site. Dark green and lime brand with browser mock-up illustrations; similar to an online course landing page.">
+<meta name="description" content="A step-by-step written course on building a plain-HTML real estate website that ranks on Google and sends seller leads to your inbox, using AI to do the heavy lifting.">
+<link rel="canonical" href="https://YOUR-COURSE-DOMAIN.com/">
+<meta property="og:title" content="Lead Site Playbook: build a real estate website that brings in leads from Google">
+<meta property="og:description" content="Everything from installing VS Code to AI-written articles that rank. No video, no fluff, no ad spend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{background:var(--dark);color:#eef5ef;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{color:#fff}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:8px}
+.hero .facts b{display:block;font-size:32px;color:var(--lime);line-height:1}
+.hero .facts span{font-size:14px;color:#a9c2b3}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* hero illustration */
+.scene{position:relative;padding:12px 0 40px}
+.scene .glow{position:absolute;inset:-10% -20% -10% 10%;background:radial-gradient(closest-side,#13955E55,transparent);pointer-events:none}
+.site{position:relative}
+.site .page{background:#072217;color:#fff;padding:26px 24px 22px;position:relative;overflow:hidden}
+.site .page .nv{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:26px}
+.site .page .nv span{color:var(--lime)}
+.site .page .nv em{font-style:normal;background:var(--green);border-radius:99px;padding:4px 10px;font-size:12px}
+.site .page h5{font-size:clamp(20px,2.4vw,28px);line-height:1.08;margin:0 0 10px;max-width:15ch;font-weight:800;letter-spacing:-.02em}
+.site .page h5 i{color:var(--lime);font-style:normal}
+.site .page p{color:#b9cfc1;font-size:13px;max-width:34ch;margin:0 0 14px}
+.site .page .b{display:inline-block;background:var(--lime);color:#072217;font-weight:700;border-radius:99px;padding:6px 14px;font-size:12px}
+.site .sky{position:absolute;right:0;bottom:0;width:58%;height:70%;opacity:.9}
+.site .rows{padding:14px 18px;background:#f4f6ef;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.site .rows div{background:#fff;border-radius:8px;padding:10px;font-size:12px;font-weight:600;color:#072217;border:1px solid #dee4c3}
+.site .rows div small{display:block;color:#13955E;font-weight:700;font-size:11px;margin-bottom:2px}
+.float{position:absolute;background:#fff;color:#072217;border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:12px 14px;font-size:13px;line-height:1.35;width:min(250px,62%)}
+.float .t{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}
+.float .dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+.float.mail{right:-8px;bottom:-2px}
+.float.mail .dot{background:#e5483b}
+.float.gsc{left:-10px;top:-14px;width:min(210px,56%)}
+.float.gsc .dot{background:#4285f4}
+.float.gsc svg{width:100%;height:42px;display:block;margin-top:4px}
+.float .muted{color:#5b6b62}
+@media(max-width:520px){.float.gsc{display:none}.float.mail{right:4px}}
+.samplenote{font-size:13px;color:#8fac9b;margin-top:44px}
+
+/* machine flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:34px;position:relative}
+.flow>div{padding:0 12px 0 0;position:relative}
+.flow .n{width:54px;height:54px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:14px;position:relative;z-index:1}
+.flow>div::before{content:"";position:absolute;top:26px;left:54px;right:0;height:3px;background:var(--lime)}
+.flow>div:last-child::before{display:none}
+.flow>div:last-child .n{background:var(--lime);color:var(--dark)}
+.flow h4{margin-bottom:4px}
+.flow p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.flow>div::before{display:none}}
+
+/* curriculum */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2px;background:#12382a;border-radius:14px;overflow:hidden;margin-top:30px}
+.mods a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:20px 22px;background:var(--dark);color:#eef5ef;text-decoration:none}
+.mods a:hover{background:#0c2a1d}
+.mods b{grid-row:span 2;font-size:28px;color:var(--lime);line-height:1}
+.mods strong{font-size:18px;line-height:1.2}
+.mods span{font-size:15px;color:#a9c2b3}
+
+/* what you get */
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card .big{display:flex;gap:28px;flex-wrap:wrap;margin:16px 0}
+.card .big b{display:block;font-size:44px;line-height:1;color:var(--green-ink)}
+.card .big span{font-size:14px;color:var(--soft)}
+@media(max-width:800px){.sites{grid-template-columns:minmax(0,1fr)}}
+
+/* costs */
+.cost{display:grid;gap:10px;margin-top:26px;max-width:860px}
+.cost .r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cost .r b{font-size:18px}
+.cost .r span{color:var(--soft);font-size:15px}
+.cost .r em{font-style:normal;font-weight:800;font-size:20px;white-space:nowrap}
+@media(max-width:600px){.cost .r{grid-template-columns:minmax(0,1fr) auto}.cost .r span{grid-column:1/-1;grid-row:2}}
+
+/* why band */
+.why{background:var(--panel)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.why blockquote{margin:24px 0 0;background:var(--dark);color:#fff;border-radius:16px;padding:clamp(20px,3vw,30px)}
+.why blockquote p{font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:600;margin:0 0 12px}
+.why blockquote cite{font-style:normal;color:var(--lime);font-weight:700}
+.fitcol{display:grid;gap:12px}
+.fitcol div{border-radius:14px;padding:20px}
+.fitcol h3{margin-bottom:6px}
+.fitcol p{margin:0}
+.fitcol .yes{background:var(--green);color:#fff}
+.fitcol .no{background:var(--bg);border:2px solid var(--line)}
+.fitcol .btn{justify-self:start}
+@media(max-width:860px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* enroll */
+.enroll .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.enroll .ehead{grid-column:1/-1;margin-bottom:8px}
+.note{background:var(--lime);color:var(--dark);border-radius:12px;padding:14px 18px;font-weight:600;max-width:70ch}
+.price{background:var(--lime);color:var(--dark);border-radius:20px;padding:32px;display:flex;flex-direction:column}
+.price .pt{font-weight:800;font-size:20px}
+.price .per{font-weight:600;opacity:.75;margin-top:6px}
+.price .btn{margin-top:auto}
+.price.dfy{background:#0c3a27;color:#fff;border:2px solid var(--lime)}
+.price.dfy li::before{border-color:var(--lime)}
+.price.dfy .btn{background:var(--lime);color:var(--dark)}
+.price .amt{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:8px}
+.price ul{list-style:none;padding:0;margin:18px 0 24px}
+.price li{padding-left:28px;position:relative;font-weight:600}
+.price li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:9px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.price .btn{width:100%;background:var(--dark);color:#fff}
+@media(max-width:860px){.enroll .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style-position:outside}
+details p{margin:10px 0 0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Lead Site <span>Playbook</span></a>
+    <nav>
+      <a class="hide-s" href="#curriculum">Curriculum</a>
+      <a class="hide-s" href="#proof">What you get</a>
+      <a class="hide-s" href="#faq">FAQ</a>
+      <a class="btn lime" href="#enroll">Enroll</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">A written course for real estate professionals who specialise in an asset class</span>
+      <h1>Build a real estate website that brings you seller leads from Google</h1>
+      <p class="lead">The exact process I use to build my own lead-generation websites: from installing a code editor and buying a domain to AI-written articles that show up in search. No paid ads. No developer.</p>
+      <div class="acts">
+        <a class="btn lime" href="#enroll">Get the playbook</a>
+        <a class="btn ghost" href="preview.html">Preview module 1 free</a>
+      </div>
+      <p style="margin:-8px 0 22px;color:#b9cfc1">Rather not build it yourself? <a href="#enroll">Have us build it for you</a>.</p>
+      <div class="facts">
+        <div><b>15</b><span>step-by-step modules</span></div>
+        <div><b>6</b><span>property types with owner question banks</span></div>
+        <div><b>1</b><span>weekend to launch your first version</span></div>
+      </div>
+    </div>
+
+    <div class="scene" aria-label="Illustration: a lead-generation website, a Search Console chart and a new lead email">
+      <div class="glow"></div>
+      <div class="win site">
+        <div class="bar"><i></i><i></i><i></i><span class="url">yourmarketvalue.com</span></div>
+        <div class="page">
+          <svg class="sky" viewBox="0 0 300 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <defs><linearGradient id="tw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#13955E"/><stop offset="1" stop-color="#0a3b27"/></linearGradient></defs>
+            <g fill="#0d3324"><rect x="10" y="90" width="40" height="110"/><rect x="200" y="70" width="44" height="130"/><rect x="255" y="110" width="45" height="90"/></g>
+            <g fill="url(#tw)"><rect x="55" y="40" width="34" height="160"/><path d="M95 200V60l22-26 22 26v140z"/><rect x="145" y="95" width="48" height="105"/></g>
+            <rect x="113" y="8" width="3" height="28" fill="#DDF28B"/>
+            <g fill="#DDF28B" opacity=".75"><rect x="62" y="52" width="6" height="8"/><rect x="76" y="52" width="6" height="8"/><rect x="62" y="70" width="6" height="8"/><rect x="76" y="88" width="6" height="8"/><rect x="104" y="72" width="6" height="8"/><rect x="122" y="90" width="6" height="8"/><rect x="104" y="108" width="6" height="8"/><rect x="153" y="106" width="7" height="8"/><rect x="170" y="124" width="7" height="8"/></g>
+          </svg>
+          <div class="nv"><div>Your <span>Market Value</span></div><em>Get my valuation</em></div>
+          <h5>What is your <i>building</i> really worth?</h5>
+          <p>Get a free, confidential valuation from a local specialist.</p>
+          <span class="b">Get my free analysis ↗</span>
+        </div>
+        <div class="rows">
+          <div><small>Guide</small>How to value an apartment building</div>
+          <div><small>Guide</small>What cap rate will buyers use?</div>
+          <div><small>Guide</small>Selling an inherited building</div>
+        </div>
+      </div>
+      <div class="float gsc">
+        <div class="t"><span class="dot">G</span>Search Console</div>
+        <div class="muted">Total impressions, 3 months</div>
+        <svg viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 C30 37 45 34 70 31 S110 26 130 20 165 9 200 4" fill="none" stroke="#7b5cd6" stroke-width="2.5"/><path d="M0 38 C30 37 45 34 70 31 S110 26 130 20 165 9 200 4 V42 H0z" fill="#7b5cd6" opacity=".12"/></svg>
+      </div>
+      <div class="float mail">
+        <div class="t"><span class="dot">✉</span>New submission</div>
+        <div><b>Your Market Value Leads</b></div>
+        <div class="muted">Property type: Mixed-use · 8 units · Reason: thinking about selling</div>
+      </div>
+      <p class="samplenote">Illustration of a made-up example site. The lead and chart are sample data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Most people are scratching the surface</span>
+      <h2>AI can do far more than tidy your inbox</h2>
+      <p class="lead" style="color:var(--ink)">Organising prospecting lists, drafting emails, follow-up reminders and cleaning up writing: that is where most people stop. Used properly, the same tools can build the website, write the expert articles and set up the search engine work that brings owners to you.</p>
+      <blockquote>
+        <p>99% of people who use AI are only scratching the surface. That's not because it's too complicated. It's because they haven't spent the time to learn how it works and what it's capable of. What I've built is not rocket science: it's a simple, but not easy, guide to using AI to generate more leads in your market.</p>
+        <cite>Jake Hulsh</cite>
+      </blockquote>
+    </div>
+    <div class="fitcol">
+      <div class="yes"><h3>For specialists</h3><p>You focus on one asset class: multifamily, mixed-use, development sites, industrial, retail or office. You know your owners' questions. This is the best investment you can make in your business.</p></div>
+      <div class="no"><h3>Not for generalists</h3><p>The method works because it answers specific questions for specific owners. A site that tries to cover everything ranks for nothing.</p></div>
+      <a class="btn green" href="#enroll">Make the jump today</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow">How the system works</span>
+    <h2>Six pieces, one machine</h2>
+    <p class="lead">Every piece is free or close to it, and every piece is something you can set up yourself in an afternoon with this course open beside you.</p>
+    <div class="flow">
+      <div><div class="n">1</div><h4>VS Code + AI</h4><p>You describe the page; AI writes the HTML. You review and save.</p></div>
+      <div><div class="n">2</div><h4>GitHub</h4><p>Stores every version of your site. One click to publish a change.</p></div>
+      <div><div class="n">3</div><h4>Vercel</h4><p>Hosts the site and redeploys it every time you push to GitHub.</p></div>
+      <div><div class="n">4</div><h4>Your domain</h4><p>A name that matches what owners type into Google.</p></div>
+      <div><div class="n">5</div><h4>Google</h4><p>Search Console gets your pages indexed and shows what people search.</p></div>
+      <div><div class="n">6</div><h4>Formspree</h4><p>Every form submission lands in your inbox as a lead.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="curriculum">
+  <div class="wrap">
+    <span class="eyebrow">Curriculum</span>
+    <h2>Fifteen modules, in the order I did it</h2>
+    <p class="lead">Each module is a written walkthrough with screenshots-style diagrams, copy-paste code, ready-made AI prompts and a checklist you tick off as you go.</p>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<section class="band sagebg" id="proof">
+  <div class="wrap">
+    <span class="eyebrow">What you'll have when you finish</span>
+    <h2>A lead source you own, built by you</h2>
+    <p class="lead">Plain HTML files: no WordPress, no page builder, no monthly theme fees. Built and maintained by one person, with AI doing the typing.</p>
+    <div class="sites">
+      <div class="card"><h3>A live website on your own domain</h3><p>A fast, mobile-friendly homepage, an articles library and your brand, aimed at the owners in your asset class.</p></div>
+      <div class="card"><h3>A lead form wired to your inbox</h3><p>A multi-step valuation form and a polite reading-time popup. Every submission arrives with the property, the numbers and the owner's reason for asking.</p></div>
+      <div class="card"><h3>An article engine</h3><p>A bank of the questions your owners actually Google, ready-made prompts, and a routine for publishing expert articles every week.</p></div>
+      <div class="card"><h3>Google set up properly</h3><p>Titles, sitemap, structured data and Search Console, so you can see exactly what owners search and which pages bring them in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow">What it costs to run</span>
+    <h2>Less than one lunch a month</h2>
+    <div class="cost">
+      <div class="r"><b>VS Code, Git, GitHub</b><span>Editor, version history and code storage</span><em>Free</em></div>
+      <div class="r"><b>Domain name</b><span>A .com or .org from any registrar, about $10–20 a year</span><em>~$15/yr</em></div>
+      <div class="r"><b>Hosting</b><span>Vercel, Netlify or Cloudflare Pages. Module 7 explains which plan a business site needs.</span><em>$0–20/mo</em></div>
+      <div class="r"><b>Formspree</b><span>Form submissions emailed to you. Free tier covers a new site.</span><em>Free</em></div>
+      <div class="r"><b>Google Search Console</b><span>Indexing, sitemap and search query data</span><em>Free</em></div>
+      <div class="r"><b>AI assistant</b><span>Claude or ChatGPT for writing code and articles</span><em>~$20/mo</em></div>
+    </div>
+    <p class="cap">Prices are approximate and set by each provider; check their pricing pages when you sign up.</p>
+  </div>
+</section>
+
+<section class="band sagebg">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">Who wrote this</span>
+      <h2>Jake Hulsh</h2>
+    </div>
+    <div>
+      <p class="lead" style="color:var(--ink)">I'm a Senior Associate at BKREA in New York. I build my own lead-generation websites with VS Code and an AI assistant, starting from an empty folder, because I want owners to find me before they find another broker.</p>
+      <p>This course is the write-up I wish I'd had: every account I opened, every setting I changed, every prompt I used and every mistake worth skipping. It's written so someone who has never opened a code editor can follow it start to finish.</p>
+      <p><a href="https://jakehulsh.com" rel="noopener">jakehulsh.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark enroll" id="enroll">
+  <div class="wrap">
+    <div class="ehead">
+      <span class="eyebrow">Two ways to get your site</span>
+      <h2>Build it yourself, or have us build it for you</h2>
+      <p class="lead">Works for any market and any property type: swap in your city and your asset class, and every step still applies.</p>
+      <p class="note" id="accessnote" hidden></p>
+    </div>
+    <div class="price">
+      <div class="pt">Do it yourself</div>
+      <div class="amt" id="price">$500</div>
+      <div class="per">One payment · lifetime access · direct line to Jake</div>
+      <ul>
+        <li>All 15 written modules</li>
+        <li>Copy-paste code and site templates</li>
+        <li>AI prompts for pages and articles</li>
+        <li>Owner question banks by property type</li>
+        <li>Launch and weekly SEO checklists</li>
+        <li>Every future update</li>
+        <li>Contact Jake directly with questions throughout your learning</li>
+      </ul>
+      <a class="btn" id="buy" href="preview.html">Get the course</a>
+    </div>
+    <div class="price dfy">
+      <div class="pt">Done for you</div>
+      <div class="amt" id="price2">$1,500</div>
+      <div class="per">One-time build · live within one month</div>
+      <ul>
+        <li>Brand, homepage and articles page built for your market and property type</li>
+        <li>Lead form connected to your inbox</li>
+        <li>GitHub, hosting and your domain set up</li>
+        <li>Technical SEO, sitemap and Search Console</li>
+        <li>Your owner question bank and article plan</li>
+        <li>The full course included, so you can run it after handover</li>
+        <li>Built and launched within one month</li>
+      </ul>
+      <a class="btn" id="hire" href="https://jakehulsh.com" rel="noopener">Hire us to build it</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <div><span class="eyebrow">Questions</span><h2>FAQ</h2></div>
+    <div>
+      <details><summary>I've never written code. Can I really do this?</summary><p>Yes. You won't write code from scratch: you'll describe what you want to an AI assistant, paste what it gives you into a file, and check the result in your browser. The course shows every click.</p></details>
+      <details><summary>Is it video?</summary><p>No. It's a written, illustrated course, so you can follow along at your own speed, search it and copy code straight from the page.</p></details>
+      <details><summary>Does this only work in one city?</summary><p>No. The method works for any city and any asset class: multifamily, industrial, retail, office, land, and related niches like 1031 exchanges or property management.</p></details>
+      <details><summary>How long until Google sends traffic?</summary><p>Expect weeks to months before pages rank. Search Console usually shows your first impressions within a few weeks of submitting your sitemap. The content module covers how to speed this up and what to do while you wait.</p></details>
+      <details><summary>Will Google penalise AI-written articles?</summary><p>Google's published guidance says it rewards helpful content however it's produced, and acts against mass-produced pages made to manipulate rankings. Module 12 shows how to use AI as a drafting tool and add the real expertise that makes an article worth ranking.</p></details>
+      <details><summary>Can you just build it for me?</summary><p>Yes. For $1,500 we'll build the site for your market and property type within one month, connect the lead form, set up hosting, your domain and Search Console, and hand it over with the full course so you can keep publishing.</p></details>
+      <details><summary>Can I ask questions while I learn?</summary><p>Yes. The $500 course includes direct contact with Jake throughout your learning, so if you get stuck on a step you are not on your own.</p></details>
+      <details><summary>What do I need before starting?</summary><p>A computer (Windows or Mac), an email address, a card for the domain purchase and about a weekend for the first version.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© 2026 Lead Site Playbook · Jake Hulsh</span>
+    <span><a href="preview.html">Free preview</a> · <a href="course.html">Member login</a> · <a href="#faq">FAQ</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  // ── Settings you change ──────────────────────────────────
+  const COURSE_PRICE = '$500';
+  const BUILD_PRICE = '$1,500';
+  const BUY_URL = '';                          // Stripe Payment Link or Gumroad URL for the course
+  const HIRE_URL = 'https://jakehulsh.com';     // where "Hire us" goes: a booking link, contact page or payment link
+  // ─────────────────────────────────────────────────────────
+  document.getElementById('price').textContent = COURSE_PRICE;
+  document.getElementById('price2').textContent = BUILD_PRICE;
+  if (BUY_URL) document.getElementById('buy').href = BUY_URL;
+  document.getElementById('hire').href = HIRE_URL;
+
+  // Message for visitors the paywall sent back here
+  const access = new URLSearchParams(location.search).get('access');
+  const note = document.getElementById('accessnote');
+  if (access === 'locked') {
+    note.textContent = 'The full course is for members. Already bought it? Open the personal access link you saved after paying, on this device. Otherwise, get the course below.';
+    note.hidden = false;
+  } else if (access === 'failed') {
+    note.textContent = 'We could not confirm that payment. If you were charged, reply to your Stripe receipt email and we will send your access link.';
+    note.hidden = false;
+  }
+
+  const mods = [
+    ['start','Why this works, and the plan','What AI can do for your business, who it is for, and the full system'],
+    ['niche','Pick a niche that searches','Find the question owners type into Google'],
+    ['brand','Build the brand','Name, colours, font, logo and favicon in one sitting'],
+    ['tools','Install your tools','VS Code, Git, GitHub account and an AI assistant'],
+    ['build','Build the site with AI','Prompts that produce the homepage, styles and pages'],
+    ['forms','Capture leads with Formspree','Multi-step form, email alerts and a reading-time popup'],
+    ['github','Put it on GitHub','Your first commit and push, all from VS Code'],
+    ['hosting','Host it on Vercel','Connect GitHub and go live on a free URL'],
+    ['domain','Buy and connect a domain','Choose, purchase and point the DNS'],
+    ['seo','Technical SEO','Titles, meta, sitemap, robots.txt and schema'],
+    ['search-console','Google Search Console','Verify, submit your sitemap and read the data'],
+    ['content','Articles that answer owner questions','Question banks for land, multifamily, industrial, retail and office owners'],
+    ['convert','Turn visitors into leads','Calls to action, popups, follow-up and tracking'],
+    ['second-site','Launch a second site','Clone the system for a new niche'],
+    ['launch','Launch checklist and routine','Go-live checks and a 30-minute weekly routine']
+  ];
+  document.getElementById('mods').innerHTML = mods.map((m,i) =>
+    `<a href="${i ? '#enroll' : 'preview.html'}"><b>${i+1}</b><strong>${m[1]}</strong><span>${m[2]}</span></a>`).join('');
+}
+</script>
+</body>
+</html>

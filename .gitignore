@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Local env and secrets (Stripe keys live in Vercel, never here)
+.env
+.env.*
+.vercel/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

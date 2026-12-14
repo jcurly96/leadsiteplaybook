@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /course
+Disallow: /unlock
+
+Sitemap: https://YOUR-COURSE-DOMAIN.com/sitemap.xml
