@@ -196,6 +196,38 @@ main{padding:clamp(24px,4vw,56px) max(4vw,16px) 80px}
 .fit p:last-child{margin:0}
 @media(max-width:700px){.fit{grid-template-columns:minmax(0,1fr)}}
 
+/* claude code + extensions mock-ups */
+kbd{font:600 13px/1 ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.vx{display:grid;grid-template-columns:44px minmax(0,1fr);min-height:220px;background:#252526;color:#ccc}
+.vx .act{background:#333;display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:12px}
+.vx .act i{width:22px;height:22px;border:2px solid #858585;border-radius:4px;display:block}
+.vx .act i.on{border-color:#fff;box-shadow:0 0 0 3px #d97757}
+.vx .pane{padding:10px 14px;font-size:13px}
+.vx .h{font-size:11px;font-weight:700;color:#bbb;margin-bottom:8px}
+.vx .srch{background:#3c3c3c;border:1px solid #0e639c;border-radius:4px;padding:6px 8px;color:#fff;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vx .res{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:4px}
+.vx .res.on{background:#37373d;outline:2px solid #d97757}
+.vx .res.dim{opacity:.55}
+.vx .res b{color:#fff;display:block}
+.vx .res small{display:block;color:#aaa}
+.vx .res .pub{color:#ccc}
+.vx .ver{color:#3794ff;margin-left:4px}
+.vx .logo{width:34px;height:34px;border-radius:8px;background:#d97757;color:#fff;display:grid;place-items:center;font-size:20px}
+.vx .logo.g{background:#555}
+.vx .inst{background:#0e639c;color:#fff;border-radius:3px;padding:4px 10px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.callout{display:inline-block;background:#DDF28B;color:#072217;font:700 12px var(--font);border-radius:99px;padding:1px 8px;margin-left:6px}
+.cc{background:#1e1e1e;color:#ddd;padding:16px;display:grid;gap:10px;font-size:14px}
+.cc .me{background:#2d2d30;border-radius:10px;padding:10px 12px;justify-self:end;max-width:90%}
+.cc .ai{padding:0 4px;max-width:95%}
+.cc .perm{border:2px solid #d97757;border-radius:10px;padding:12px;display:grid;gap:8px}
+.cc .perm b{color:#fff}
+.cc .perm code{background:#2a1f1f;border-color:#4a2a2a;color:#f0b0b0;font-size:12px}
+.cc .perm code.add{background:#1f2a1f;border-color:#2a4a2a;color:#a8e0a8}
+.cc .btns{display:flex;flex-wrap:wrap;gap:6px}
+.cc .btns span{border:1px solid #555;border-radius:6px;padding:4px 10px;font-size:13px}
+.cc .btns .yes{background:#d97757;border-color:#d97757;color:#fff;font-weight:700}
+.cc .input{border:1px solid #555;border-radius:10px;padding:10px 12px;color:#888}
+
 /* anatomy */
 .anat{display:grid;gap:6px;margin:20px 0}
 .anat div{border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
@@ -327,15 +359,38 @@ main{padding:clamp(24px,4vw,56px) max(4vw,16px) 80px}
 ├── sitemap.xml         <em>list of every page for Google</em>
 └── vercel.json         <em>two hosting settings</em></div>
 
+<h2>You don't need to know how to code</h2>
+<p>You will never write code from scratch. You'll copy a request from this course into Claude, click <em>Yes</em> when it asks to make changes, and look at the result in your browser. If you can write an email and follow a recipe, you can do this. It takes time and attention, not technical skill.</p>
+
+<h2>Words you'll see, in plain English</h2>
+<div class="tblwrap"><table class="stack">
+<thead><tr><th>Word</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Website files</td><td>A website is just a folder of text files (ending in .html, .css and .js) that a browser knows how to display.</td></tr>
+<tr><td>VS Code</td><td>A free program for opening and editing those files. Your site lives in it.</td></tr>
+<tr><td>Claude Code</td><td>Claude, working inside VS Code. It reads and writes your site's files when you ask.</td></tr>
+<tr><td>Prompt</td><td>A request you type to Claude. This course gives you the important ones, ready to copy.</td></tr>
+<tr><td>Extension</td><td>An add-on for VS Code, like an app on your phone. Claude Code and Live Server are extensions.</td></tr>
+<tr><td>Git and GitHub</td><td>Git saves versions of your files. GitHub keeps an online copy of them (called a <em>repository</em>).</td></tr>
+<tr><td>Commit and push</td><td><em>Commit</em> = save a version with a note. <em>Push</em> = upload it to GitHub.</td></tr>
+<tr><td>Vercel, hosting, deploy</td><td>Vercel puts your files on the internet (<em>hosting</em>). Each time it publishes a new version, that's a <em>deploy</em>.</td></tr>
+<tr><td>Domain and DNS</td><td>Your domain is your web address. DNS is the internet's address book that points the domain at Vercel.</td></tr>
+<tr><td>SEO</td><td>Search engine optimisation: making your pages easy for Google to understand and show.</td></tr>
+<tr><td>Search Console</td><td>Google's free dashboard showing which searches bring people to your site.</td></tr>
+<tr><td>Formspree</td><td>A free service that emails you whenever someone fills in your website's form.</td></tr>
+</tbody></table></div>
+
+<div class="tip"><strong>When you get stuck (and everyone does)</strong><p>Copy the error message, or take a screenshot, and ask Claude: <em>"I'm following a course to build my first website and this happened. Explain in plain English what to do."</em> Ask in the Claude panel in VS Code, or at claude.ai if VS Code itself is the problem. It's the fastest fix for almost anything.</p></div>
+
 <h2>Accounts you'll open (all in this course)</h2>
 <div class="tblwrap"><table class="stack">
 <thead><tr><th>Account</th><th>What for</th><th>Module</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>GitHub</td><td>Stores your site's code</td><td>4</td><td>Free</td></tr>
-<tr><td>AI assistant (Claude or ChatGPT)</td><td>Writes code and article drafts</td><td>4</td><td>About $20/month</td></tr>
+<tr><td>GitHub</td><td>Stores an online copy of your site</td><td>4</td><td>Free</td></tr>
+<tr><td>Claude Pro</td><td>Claude Code builds your site and drafts articles</td><td>4</td><td>About $20/month</td></tr>
 <tr><td>Formspree</td><td>Emails you form submissions</td><td>6</td><td>Free to start</td></tr>
 <tr><td>Vercel</td><td>Hosting</td><td>8</td><td>Free or $20/month</td></tr>
-<tr><td>Domain registrar</td><td>Your web address</td><td>9</td><td>About $10–20/year</td></tr>
+<tr><td>Domain (bought through Vercel)</td><td>Your web address</td><td>9</td><td>About $10–20/year</td></tr>
 <tr><td>Google Search Console</td><td>Indexing and search data</td><td>11</td><td>Free</td></tr>
 </tbody></table></div>
 <div class="tip"><strong>Use one email for everything</strong><p>Sign up for every service with the same business email, and keep a password manager entry for each. When something breaks a year from now, you'll know exactly which account to log into.</p></div>
@@ -515,64 +570,173 @@ Every page ends with a clear invitation to request a free valuation.</pre>
 <header>
   <div class="num">Module 4</div>
   <h1>Install your tools</h1>
-  <p class="lead">Four installs and two accounts. Do them in this order and you won't hit a single error.</p>
-  <div class="goal"><div><b>Time</b>45 minutes</div><div><b>Cost</b>Free, plus an AI plan</div><div><b>You'll finish with</b>VS Code, Git, GitHub and AI ready</div></div>
+  <p class="lead">Six short steps, about an hour in total. You don't need to understand any of it: do the steps in order, tick each one off, and every screen you'll see is described below. Nothing you do here can break your computer.</p>
+  <div class="goal"><div><b>Time</b>About 1 hour</div><div><b>Cost</b>Claude Pro, about $20/month; everything else free</div><div><b>You'll finish with</b>Claude Code working inside VS Code</div></div>
 </header>
+
+<div class="tip"><strong>Before you start</strong><p>You need a Windows 10/11 PC or a Mac, permission to install programs on it (work laptops sometimes block this; ask IT or use a personal computer), a card for the Claude subscription, and about an hour without interruptions.</p></div>
+
+<h2>The six steps at a glance</h2>
+<div class="chain">
+  <div><b>1. Claude Pro</b><span>the AI that will build your site</span></div>
+  <div><b>2. VS Code</b><span>the program your site lives in</span></div>
+  <div><b>3. Git</b><span>a helper program Claude needs</span></div>
+  <div><b>4. Claude Code</b><span>puts Claude inside VS Code</span></div>
+  <div><b>5. First test</b><span>your first conversation with Claude</span></div>
+  <div><b>6. Live Server + GitHub</b><span>preview and storage</span></div>
+</div>
+
+<h2>Step 1: Get a Claude Pro account</h2>
+<p>Claude Code is included with Claude's paid plans. The free plan doesn't include it, so you need Pro (or higher).</p>
+<ol class="steps">
+  <li><b>Go to claude.ai</b>Open <a href="https://claude.ai" rel="noopener">claude.ai</a> in your web browser.</li>
+  <li><b>Sign up</b>Click <em>Continue with Google</em> or type your business email. If you use email, Claude sends you a code: paste it in.</li>
+  <li><b>Upgrade to Pro</b>Click your name or initials in the bottom-left corner → <em>Upgrade plan</em> → choose <em>Pro</em> → enter your card. Check the current price on the screen before you pay.</li>
+  <li><b>Remember how you signed in</b>Google or email: you'll sign in the same way inside VS Code in step 4.</li>
+</ol>
+
+<h2>Step 2: Install Visual Studio Code</h2>
+<p>VS Code is a free program from Microsoft. Think of it as the "Word" for websites: your site's files open in it, and Claude works inside it.</p>
+<div class="cols">
+  <div class="box">
+    <h4>On Windows</h4>
+    <ol>
+      <li>Go to <a href="https://code.visualstudio.com" rel="noopener">code.visualstudio.com</a> and click the big blue <em>Download for Windows</em> button.</li>
+      <li>Open your <em>Downloads</em> folder and double-click the file that starts with <code>VSCodeUserSetup</code>.</li>
+      <li>Select <em>I accept the agreement</em> → <em>Next</em>. Click <em>Next</em> again on the folder screens.</li>
+      <li>On the screen called <em>Select Additional Tasks</em>, <strong>tick every box</strong>, including both <em>Add "Open with Code" action</em> boxes. Click <em>Next</em> → <em>Install</em>.</li>
+      <li>Leave <em>Launch Visual Studio Code</em> ticked and click <em>Finish</em>.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h4>On a Mac</h4>
+    <ol>
+      <li>Go to <a href="https://code.visualstudio.com" rel="noopener">code.visualstudio.com</a> and click <em>Download for Mac</em>.</li>
+      <li>Open your <em>Downloads</em> folder. Double-click the downloaded file if you see a .zip; you'll get an app called <em>Visual Studio Code</em>.</li>
+      <li>Drag <em>Visual Studio Code</em> into your <em>Applications</em> folder.</li>
+      <li>Open <em>Applications</em> and double-click it. If your Mac asks whether you're sure you want to open an app downloaded from the internet, click <em>Open</em>.</li>
+      <li>Right-click its icon in the Dock → <em>Options</em> → <em>Keep in Dock</em>, so it's easy to find.</li>
+    </ol>
+  </div>
+</div>
+<p><strong>First time it opens:</strong> you'll see a <em>Welcome</em> page. You can pick a colour theme or just close the Welcome tab with its ×. Nothing on that page is required.</p>
+
+<h2>Step 3: Install Git</h2>
+<p>Git is a small helper program. You'll never open it yourself, but Claude Code uses it on Windows, and it's how your site gets uploaded to GitHub later.</p>
+<div class="cols">
+  <div class="box">
+    <h4>On Windows</h4>
+    <ol>
+      <li>Go to <a href="https://git-scm.com/downloads" rel="noopener">git-scm.com/downloads</a> → click <em>Windows</em> → click the first download link (64-bit Git for Windows Setup).</li>
+      <li>Open the downloaded file. If Windows asks <em>"Do you want to allow this app to make changes?"</em> click <em>Yes</em>.</li>
+      <li>Click <em>Next</em> on every screen (there are about a dozen) without changing anything, then <em>Install</em>, then <em>Finish</em>. The defaults are right.</li>
+      <li><strong>Close VS Code completely and open it again</strong> so it notices Git is installed.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h4>On a Mac</h4>
+    <ol>
+      <li>Press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <em>Terminal</em>, press <kbd>Enter</kbd>. A window with text opens.</li>
+      <li>Type <code>git --version</code> and press <kbd>Enter</kbd>.</li>
+      <li>If you see a version number (like <em>git version 2.45</em>), Git is already installed. You're done.</li>
+      <li>If a box pops up offering to install <em>command line developer tools</em>, click <em>Install</em> and wait (5–15 minutes). Then close Terminal.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>Step 4: Install Claude Code inside VS Code</h2>
+<p>This is the important one. Claude Code is an <em>extension</em>: an add-on for VS Code, like an app on your phone. Once it's installed, Claude sits in a panel next to your files and can build and edit your site when you ask.</p>
 
 <figure>
 <div class="win dk">
-  <div class="bar"><i></i><i></i><i></i><span class="url">my-site — Visual Studio Code</span></div>
-  <div class="vsc">
-    <div class="act"><i class="on"></i><i></i><i></i><i></i></div>
-    <div class="ex">
-      <div class="h">EXPLORER</div>
-      <div>▾ MY-SITE</div>
-      <div>&nbsp;&nbsp;▸ articles</div>
-      <div>&nbsp;&nbsp;▸ css</div>
-      <div>&nbsp;&nbsp;▸ js</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;BRAND.md</div>
-      <div class="sel">&nbsp;&nbsp;&nbsp;&nbsp;index.html</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;sitemap.xml</div>
+  <div class="bar"><i></i><i></i><i></i><span class="url">Extensions — Visual Studio Code</span></div>
+  <div class="vx">
+    <div class="act"><i></i><i></i><i></i><i class="on ext"></i></div>
+    <div class="pane">
+      <div class="h">EXTENSIONS: MARKETPLACE</div>
+      <div class="srch">Claude Code<span class="callout">① type this</span></div>
+      <div class="res on">
+        <span class="logo">✻</span>
+        <div><b>Claude Code</b><small>Claude Code for VS Code</small><small class="pub">Anthropic <span class="ver">✔</span><span class="callout">② check it says Anthropic</span></small></div>
+        <span class="inst">Install<span class="callout">③ click</span></span>
+      </div>
+      <div class="res dim"><span class="logo g">▢</span><div><b>Other extensions…</b><small>ignore lookalikes from other publishers</small></div></div>
     </div>
-    <div class="ed"><span class="cm">&lt;!-- Homepage --&gt;</span>
-<span class="tg">&lt;section</span> <span class="at">class</span>=<span class="st">"hero"</span><span class="tg">&gt;</span>
-  <span class="tg">&lt;h1&gt;</span>What Is Your Building
-      Really Worth?<span class="tg">&lt;/h1&gt;</span>
-  <span class="tg">&lt;a</span> <span class="at">href</span>=<span class="st">"#valuation"</span> <span class="at">class</span>=<span class="st">"btn"</span><span class="tg">&gt;</span>
-    Get My Free Analysis
-  <span class="tg">&lt;/a&gt;</span>
-<span class="tg">&lt;/section&gt;</span></div>
-    <div class="status">main ✓ · Ln 4, Col 22 · HTML</div>
   </div>
 </div>
-<figcaption class="cap">VS Code: files on the left (Explorer), the open file on the right. This is where you'll spend most of your time.</figcaption>
+<figcaption class="cap">Simplified illustration of the Extensions panel. The exact look changes with updates, but the three steps are the same.</figcaption>
 </figure>
 
-<h2>1. Install Visual Studio Code</h2>
 <ol class="steps">
-  <li><b>Download</b>Go to <a href="https://code.visualstudio.com" rel="noopener">code.visualstudio.com</a> and click the big Download button. It detects Windows or Mac.</li>
-  <li><b>Install</b>Windows: run the installer, accept defaults, and tick <em>"Add 'Open with Code' action"</em> for both files and folders. Mac: open the download and drag Visual Studio Code into Applications.</li>
-  <li><b>Open it once</b>Pick a light or dark theme. Close the welcome tab.</li>
+  <li><b>Open VS Code</b>If it's still open from step 3, that's fine.</li>
+  <li><b>Open the Extensions panel</b>On the thin bar down the left edge of VS Code, click the icon that looks like <strong>four small squares with one tilted</strong>. Or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>).</li>
+  <li><b>Search</b>Click the search box at the top of that panel and type <strong>Claude Code</strong>.</li>
+  <li><b>Pick the right one</b>Click the result named <strong>Claude Code</strong> whose publisher is <strong>Anthropic</strong> (with a verified tick). Ignore anything from other publishers.</li>
+  <li><b>Click Install</b>Click the blue <em>Install</em> button. If VS Code asks whether you trust the publisher, click <em>Trust Publisher &amp; Install</em>. It takes a few seconds; the button then changes to <em>Uninstall</em> or a gear icon. That means it worked.</li>
+  <li><b>Open Claude</b>Look for the Claude icon, an orange <strong>✻</strong> spark, in the top-right corner of VS Code or on the left bar, and click it. A Claude panel opens.<br><em>Can't see it?</em> Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), type <strong>Claude Code: Open</strong> and press <kbd>Enter</kbd>.</li>
+  <li><b>Sign in</b>The panel asks you to sign in. Choose the option for your <strong>Claude subscription</strong> (Claude.ai / Pro). Your web browser opens: sign in the same way as step 1 and click <em>Authorize</em>. Then switch back to VS Code.</li>
+  <li><b>You're in</b>You'll see a message box at the bottom of the Claude panel. That's where you type requests. Leave it open for step 5.</li>
 </ol>
 
-<h2>2. Install Git</h2>
-<p>Git keeps the history of your files and sends them to GitHub. VS Code uses it behind the scenes.</p>
-<ol class="steps">
-  <li><b>Windows</b>Download from <a href="https://git-scm.com/downloads" rel="noopener">git-scm.com/downloads</a>, run it, and click Next through every screen. The defaults are right.</li>
-  <li><b>Mac</b>Open the Terminal app, type <code>git --version</code> and press Enter. If Git isn't installed, macOS offers to install it. Click Install.</li>
-  <li><b>Tell Git who you are</b>In VS Code, open <em>Terminal → New Terminal</em> and run the two lines below with your own name and email.</li>
-</ol>
-<pre data-l="Terminal (one time only)">git config --global user.name "Your Name"
-git config --global user.email "you@yourbusiness.com"</pre>
+<h3>If something goes wrong</h3>
+<div class="tblwrap"><table class="stack">
+<thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>No Claude Code result in the search</td><td>Check the spelling, then update VS Code: <em>Help → Check for Updates</em> (Mac: <em>Code → Check for Updates</em>). Restart VS Code and search again.</td></tr>
+<tr><td>Installed, but no ✻ icon anywhere</td><td>Use <kbd>Ctrl/Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> → <strong>Claude Code: Open</strong>. If that's missing too, close VS Code completely and reopen it.</td></tr>
+<tr><td>Sign-in says you need a subscription</td><td>You're on the free plan. Upgrade to Pro on claude.ai (step 1), then sign in again.</td></tr>
+<tr><td>The browser didn't open to sign in</td><td>The Claude panel shows a link. Copy it into your browser by hand.</td></tr>
+<tr><td>A message about Git being required (Windows)</td><td>Do step 3, then close VS Code completely and reopen it.</td></tr>
+<tr><td>Anything else</td><td>Take a screenshot and ask Claude at claude.ai: "I'm installing Claude Code in VS Code and I see this. What do I do?"</td></tr>
+</tbody></table></div>
 
-<h2>3. Create a GitHub account</h2>
+<h2>Step 5: Your first conversation with Claude Code</h2>
+<p>Claude Code works on <strong>one folder at a time</strong>: the folder you have open in VS Code. So first, create your site's folder and open it.</p>
+<ol class="steps">
+  <li><b>Create your site folder</b>In your <em>Documents</em> folder, create a new folder named after your domain without the dot, for example <code>yourmarketvalue</code>. (Windows: right-click → <em>New → Folder</em>. Mac: right-click → <em>New Folder</em>.)</li>
+  <li><b>Open it in VS Code</b>In VS Code: <em>File → Open Folder…</em> → select your folder → <em>Select Folder</em> (Mac: <em>Open</em>).</li>
+  <li><b>Trust it</b>VS Code asks <em>"Do you trust the authors of the files in this folder?"</em> It's your own empty folder, so click <strong>Yes, I trust the authors</strong>.</li>
+  <li><b>Open the Claude panel</b>Click the ✻ icon again.</li>
+  <li><b>Type your first request</b>Click in the message box, paste the request below with your own name and email, and press <kbd>Enter</kbd>. It sets up Git with your details, which you need later, and shows you how Claude asks permission.</li>
+</ol>
+<pre data-l="Type this into Claude Code">Set up Git on this computer with my name "Jane Smith" and my email "jane@yourbusiness.com". Then tell me in plain English what you did.</pre>
+
+<figure>
+<div class="win dk">
+  <div class="bar"><i></i><i></i><i></i><span class="url">Claude Code</span></div>
+  <div class="cc">
+    <div class="me">Set up Git on this computer with my name "Jane Smith" and my email "jane@yourbusiness.com". Then tell me in plain English what you did.</div>
+    <div class="ai">I'll save your name and email in Git's settings so your changes are labelled with them.</div>
+    <div class="perm">
+      <b>Allow Claude to run this command?</b>
+      <code>git config --global user.name "Jane Smith"</code>
+      <div class="btns"><span class="yes">Yes</span><span>Yes, and don't ask again</span><span>No</span></div>
+    </div>
+    <div class="ai">Done. Git now knows your name and email. You won't need to do this again on this computer.</div>
+    <div class="input">Type a request…</div>
+  </div>
+</div>
+<figcaption class="cap">Simplified illustration. Claude asks before it runs commands or changes files; you click <em>Yes</em> to let it go ahead.</figcaption>
+</figure>
+<p>When Claude asks <em>"Allow…?"</em>, click <strong>Yes</strong>. That's the whole skill. Module 5 explains when to say yes and how to undo anything you don't like.</p>
+
+<h2>Step 6: Live Server and GitHub</h2>
+<h3>Live Server (2 minutes)</h3>
+<p>Live Server shows your site in your web browser while you build it, and refreshes the page every time Claude changes something.</p>
+<ol class="steps">
+  <li><b>Install it</b>Extensions panel (four squares) → search <strong>Live Server</strong> → pick the one by <strong>Ritwick Dey</strong> → <em>Install</em>.</li>
+  <li><b>How you'll use it</b>Once your site has an <code>index.html</code> file (module 5), click <strong>Go Live</strong> in the bottom-right corner of VS Code, or right-click <code>index.html</code> → <em>Open with Live Server</em>. Your site opens in the browser.</li>
+</ol>
+
+<h3>A GitHub account (5 minutes)</h3>
+<p>GitHub stores an online copy of your site. You'll use it in module 7; set up the account now while you're in setup mode.</p>
 <div class="cols">
   <div>
     <ol class="steps">
-      <li><b>Sign up</b>Go to <a href="https://github.com/signup" rel="noopener">github.com/signup</a>. Use your business email.</li>
-      <li><b>Pick a username</b>It appears in your repository links, so keep it professional.</li>
+      <li><b>Sign up</b>Go to <a href="https://github.com/signup" rel="noopener">github.com/signup</a> and use the same business email.</li>
+      <li><b>Pick a username</b>It shows in your links, so keep it professional.</li>
       <li><b>Choose the Free plan</b>It's all you need.</li>
-      <li><b>Turn on two-factor authentication</b>Settings → Password and authentication. GitHub requires it.</li>
+      <li><b>Turn on two-factor sign-in</b>GitHub walks you through it with an authenticator app on your phone. It's required.</li>
     </ol>
   </div>
   <div class="win">
@@ -587,23 +751,16 @@ git config --global user.email "you@yourbusiness.com"</pre>
   </div>
 </div>
 
-<h2>4. Add an AI assistant to VS Code</h2>
-<p>This is the part that replaces a developer. I use <strong>Claude Code</strong>, Anthropic's coding assistant, which runs inside VS Code and can read and edit every file in your site folder. GitHub Copilot and ChatGPT work too.</p>
-<ol class="steps">
-  <li><b>Open Extensions</b>Click the four-squares icon on VS Code's left bar (or press Ctrl+Shift+X, Cmd+Shift+X on Mac).</li>
-  <li><b>Search "Claude Code"</b>Install the one published by Anthropic.</li>
-  <li><b>Sign in</b>Click the Claude icon that appears and log in with a Claude Pro (or higher) account.</li>
-  <li><b>Also install "Live Server"</b>Search for it in Extensions. It lets you preview your site in a browser and refreshes every time you save.</li>
-</ol>
-<div class="tip"><strong>No AI extension?</strong><p>You can still do everything in this course by pasting prompts into claude.ai or chatgpt.com and copying the code they give you into files in VS Code. It's slower but it works.</p></div>
-
 <h3>Your checklist</h3>
 <ul class="check">
+  <li>Sign up to Claude and upgrade to Pro</li>
   <li>Install VS Code</li>
-  <li>Install Git and set your name and email</li>
-  <li>Create a GitHub account with two-factor authentication</li>
-  <li>Install and sign in to an AI assistant in VS Code</li>
-  <li>Install the Live Server extension</li>
+  <li>Install Git, then restart VS Code</li>
+  <li>Install the Claude Code extension by Anthropic and sign in</li>
+  <li>Create your site folder, open it in VS Code and trust it</li>
+  <li>Ask Claude to set up Git with your name and email, and click Yes</li>
+  <li>Install Live Server</li>
+  <li>Create a GitHub account with two-factor sign-in</li>
 </ul>
 </section>
 
@@ -616,18 +773,49 @@ git config --global user.email "you@yourbusiness.com"</pre>
   <div class="goal"><div><b>Time</b>3–5 hours</div><div><b>Cost</b>Your AI plan</div><div><b>You'll finish with</b>A working site on your computer</div></div>
 </header>
 
-<h2>Set up the folder</h2>
+<h2>Get your folder ready</h2>
 <ol class="steps">
-  <li><b>Create a folder</b>Somewhere easy, like Documents. Name it after your domain without the dot: <code>yourmarketvalue</code>.</li>
-  <li><b>Open it in VS Code</b>File → Open Folder → pick it.</li>
-  <li><b>Add your brand sheet and favicons</b>Drag <code>BRAND.md</code> and the four favicon files from module 3 into the Explorer panel.</li>
+  <li><b>Open your site folder</b>You created it in module 4. In VS Code: <em>File → Open Recent</em> → your folder. (Or <em>File → Open Folder…</em> and pick it.)</li>
+  <li><b>Add your favicons</b>Drag the four favicon files from module 3 onto the file list on the left side of VS Code (the <em>Explorer</em>).</li>
+  <li><b>Add your brand sheet</b>The easy way: open the Claude panel and type <em>"Create a file called BRAND.md with this text:"</em> then paste your brand sheet from module 3 and press <kbd>Enter</kbd>. Click <em>Yes</em> when Claude asks to create the file.</li>
 </ol>
 
+<h2>How to work with Claude Code</h2>
+<p>Building your site is a conversation. You describe what you want, Claude writes the files, you look at the result, and you ask for changes. These eight habits cover almost everything.</p>
+<figure>
+<div class="win dk">
+  <div class="bar"><i></i><i></i><i></i><span class="url">yourmarketvalue — Visual Studio Code</span></div>
+  <div class="cc">
+    <div class="me">In the hero on index.html, make the headline shorter and make the lime button come first. Keep everything else.</div>
+    <div class="ai">I'll shorten the headline to "What is your building really worth?" and swap the two buttons.</div>
+    <div class="perm">
+      <b>Allow edit to index.html?</b>
+      <code>− Find out what your building is worth today and…</code>
+      <code class="add">+ What is your building really worth?</code>
+      <div class="btns"><span class="yes">Yes</span><span>Yes, allow all edits this session</span><span>No</span></div>
+    </div>
+    <div class="input">Type a request…</div>
+  </div>
+</div>
+<figcaption class="cap">Simplified illustration. Claude shows what it wants to change (red = removed, green = added) and waits for your Yes.</figcaption>
+</figure>
+<ol class="steps">
+  <li><b>Open your site folder first</b>Claude only sees the folder that's open in VS Code. If Claude seems confused about your files, check the folder name at the top of the Explorer.</li>
+  <li><b>Ask in plain English, one thing at a time</b>Paste the prompts from this course as they are, replacing anything in [square brackets] with your own details. For your own changes, say <em>where</em> (which page, which section), <em>what</em> to change, and what to leave alone.</li>
+  <li><b>Say Yes to changes in your site folder</b>Claude asks before it creates or edits a file, and before it runs a command. Creating and editing your site's files is exactly what you want, so click <em>Yes</em>. Once you're comfortable, choose the option that allows edits for the rest of the session to save clicks.</li>
+  <li><b>Pause on anything else</b>If Claude asks to delete files, touch folders outside your site, or install something you didn't ask for, click <em>No</em> and type: <em>"What would that do, and why is it needed? Explain simply."</em> Then decide.</li>
+  <li><b>Look at the result</b>With Live Server running (<em>Go Live</em>, bottom-right of VS Code), the browser refreshes by itself. Drag the browser window narrow to see the phone version.</li>
+  <li><b>Undo anything you don't like</b>Type <em>"Undo your last change."</em> Once your site is on GitHub (module 7), every saved version can be brought back, so you can't lose your work.</li>
+  <li><b>Stuck? Paste the problem</b>Copy any error message, or describe what looks wrong, and type: <em>"This happened: [paste]. Explain in plain English what went wrong and fix it."</em> This fixes the vast majority of problems.</li>
+  <li><b>New task, new conversation</b>When you move to a new step, start a fresh conversation (the <em>new conversation</em> button, usually a + at the top of the Claude panel). Claude still sees all your files; it just stays focused.</li>
+</ol>
+<div class="tip"><strong>You never have to read the code</strong><p>Your job is to judge the result in the browser, not the code. If you're curious about something, ask: <em>"Explain what you just changed as if I've never seen code."</em></p></div>
+
 <h2>Build in this order</h2>
-<p>One prompt per step. After each, right-click <code>index.html</code> → <em>Open with Live Server</em> and look at the result on your screen and on your phone-width (drag the browser window narrow).</p>
+<p>One prompt per step. Copy each prompt into the Claude panel, press <kbd>Enter</kbd>, and click <em>Yes</em> when Claude asks to create files. After the first prompt, click <strong>Go Live</strong> (bottom-right of VS Code) to open your site in the browser, and check it at full width and phone width after every step.</p>
 
 <h3>Prompt 1: the homepage</h3>
-<pre data-l="Prompt to your AI assistant">Read BRAND.md. Build a homepage for this site as plain HTML, CSS and JavaScript, no frameworks, no build step.
+<pre data-l="Type this into Claude Code">Read BRAND.md. Build a homepage for this site as plain HTML, CSS and JavaScript, no frameworks, no build step.
 
 Files: index.html, css/styles.css, js/script.js. Load the font from Google Fonts.
 
@@ -643,7 +831,7 @@ Sections, in order:
 Mobile-first, fast, accessible. Include the favicon links for favicon.ico, favicon-32x32.png, favicon-16x16.png and apple-touch-icon.png.</pre>
 
 <h3>Prompt 2: the articles page and article template</h3>
-<pre data-l="Prompt to your AI assistant">Create articles.html: a resources page with the same navbar and footer as index.html, a short intro, and a grid of article cards grouped by category. Start with these 6 articles: [paste 6 titles from your topic list].
+<pre data-l="Type this into Claude Code">Create articles.html: a resources page with the same navbar and footer as index.html, a short intro, and a grid of article cards grouped by category. Start with these 6 articles: [paste 6 titles from your topic list].
 
 Then create articles/[slug].html for the first title as the template every future article will follow:
 - Same navbar and footer, using ../ paths for css, js and favicons
@@ -655,7 +843,7 @@ Then create articles/[slug].html for the first title as the template every futur
 Write the first article properly (1,200–1,800 words). For the other 5, create the cards only; we'll write them later.</pre>
 
 <h3>Prompt 3: the two config files</h3>
-<pre data-l="Prompt to your AI assistant">Create vercel.json with cleanUrls true and trailingSlash false, and a .gitignore for a static site (node_modules, .DS_Store, Thumbs.db, .vscode).</pre>
+<pre data-l="Type this into Claude Code">Create vercel.json with cleanUrls true and trailingSlash false, and a .gitignore for a static site (node_modules, .DS_Store, Thumbs.db, .vscode).</pre>
 <p>Those two settings make your links look like <code>/articles/cap-rates-guide</code> instead of <code>/articles/cap-rates-guide.html</code>. The file is tiny:</p>
 <pre data-l="vercel.json">{
   "cleanUrls": true,
@@ -764,7 +952,7 @@ Write the first article properly (1,200–1,800 words). For the other 5, create 
 &lt;/form&gt;</pre>
 
 <h3>Prompt: upgrade it to a multi-step form</h3>
-<pre data-l="Prompt to your AI assistant">Replace the form in the #valuation section of index.html with a 3-step form styled to BRAND.md:
+<pre data-l="Type this into Claude Code">Replace the form in the #valuation section of index.html with a 3-step form styled to BRAND.md:
 Step 1 property details, step 2 financials, step 3 contact details (fields: [paste your list]).
 Show a progress bar, Back/Next buttons, and validate required fields before moving on.
 On submit, send the answers as JSON with fetch to https://formspree.io/f/YOUR_FORM_ID with the header Accept: application/json.
@@ -935,12 +1123,22 @@ git push</pre>
 <header>
   <div class="num">Module 9</div>
   <h1>Buy and connect a domain</h1>
-  <p class="lead">Buy the name you shortlisted in module 2, then tell the internet it lives on Vercel. DNS sounds technical, but you're only adding two records.</p>
-  <div class="goal"><div><b>Time</b>20 minutes, then up to a few hours to take effect</div><div><b>Cost</b>About $10–20/year</div><div><b>You'll finish with</b>Your site on your own domain, with https</div></div>
+  <p class="lead">Buy the name you shortlisted in module 2. The simplest way is to buy it inside Vercel: it connects itself, with no settings to copy.</p>
+  <div class="goal"><div><b>Time</b>10 minutes</div><div><b>Cost</b>About $10–20/year</div><div><b>You'll finish with</b>Your site on your own domain, with https</div></div>
 </header>
 
-<h2>Buy it</h2>
-<p>Any registrar works. Good options: Cloudflare Registrar (sells at cost), Namecheap, Porkbun, Squarespace Domains, or Vercel itself (buy it inside your project's Domains tab and the DNS sets itself up).</p>
+<h2>Easiest: buy it inside Vercel (recommended)</h2>
+<ol class="steps">
+  <li><b>Open your project</b>Go to <a href="https://vercel.com" rel="noopener">vercel.com</a> and click your site's project. Check the project name carefully if you have more than one.</li>
+  <li><b>Go to Domains</b>Click <em>Settings</em> → <em>Domains</em> → <em>Add Domain</em> (or <em>Add</em>).</li>
+  <li><b>Type the name you want</b>For example <code>yourmarketvalue.com</code>. If it's available, Vercel offers to buy it and shows the yearly price.</li>
+  <li><b>Buy it</b>Confirm and pay. Accept the suggestion to also set up <code>www</code>.</li>
+  <li><b>Wait for the green ticks</b>Vercel connects the domain and adds the free security certificate (the padlock, https) by itself. It usually takes a few minutes. When both addresses show a green tick, open your domain in the browser: it's your site.</li>
+</ol>
+<div class="tip"><strong>That's it</strong><p>If you bought your domain in Vercel, skip the next section and go straight to <em>Update the site to use the domain</em>.</p></div>
+
+<h2>Already own a domain somewhere else?</h2>
+<p>If you bought it at another company (a <em>registrar</em>, such as GoDaddy, Namecheap, Cloudflare or Squarespace), you'll connect it by copying two settings from Vercel into that company's website. When buying a new one elsewhere:</p>
 <figure>
 <div class="win">
   <div class="bar"><i></i><i></i><i></i><span class="url">registrar.example / domain search</span></div>
@@ -959,7 +1157,7 @@ git push</pre>
   <li><strong>Check the renewal price,</strong> not just the first-year price.</li>
 </ul>
 
-<h2>Connect it to Vercel</h2>
+<h3>Connect a domain from another registrar</h3>
 <ol class="steps">
   <li><b>Add the domain in Vercel</b>Project → <em>Settings → Domains</em> → type <code>yourdomain.com</code> → Add. Accept the suggestion to also add <code>www</code> and redirect it.</li>
   <li><b>Vercel shows the records it needs</b>Leave that tab open.</li>
@@ -980,14 +1178,14 @@ git push</pre>
 
 <h2>Update the site to use the domain</h2>
 <p>Once it works, ask AI to replace the temporary address everywhere. It is easy to miss one in a canonical tag or the sitemap.</p>
-<pre data-l="Prompt to your AI assistant">Search the whole project for any old or placeholder domain (including .vercel.app addresses) and replace it with https://yourdomain.com in canonical tags, og tags, JSON-LD, sitemap.xml and robots.txt. List every file you changed.</pre>
+<pre data-l="Type this into Claude Code">Search the whole project for any old or placeholder domain (including .vercel.app addresses) and replace it with https://yourdomain.com in canonical tags, og tags, JSON-LD, sitemap.xml and robots.txt. List every file you changed.</pre>
 
 <h3>Your checklist</h3>
 <ul class="check">
-  <li>Buy the domain with privacy on and auto-renew on</li>
-  <li>Add the domain and www in Vercel</li>
-  <li>Add the A and CNAME records at your registrar</li>
-  <li>Confirm both show valid in Vercel and https works</li>
+  <li>Buy the domain (in Vercel, or elsewhere with privacy and auto-renew on)</li>
+  <li>Make sure the domain and www are added to the right Vercel project</li>
+  <li>Only if bought elsewhere: copy the two records into your registrar</li>
+  <li>Confirm both show green ticks in Vercel and your site opens with https</li>
   <li>Replace every old address in the site and push</li>
 </ul>
 </section>
@@ -1000,6 +1198,8 @@ git push</pre>
   <p class="lead">Technical SEO is how you tell Google what each page is about and which pages exist. It's six things, set up once, then repeated on every new article.</p>
   <div class="goal"><div><b>Time</b>1–2 hours</div><div><b>Cost</b>Free</div><div><b>You'll finish with</b>A site Google can read perfectly</div></div>
 </header>
+
+<div class="tip"><strong>You don't need to understand the code on this page</strong><p>It's here so you can see what Claude adds. The prompt at the end of this module does all of it for you; your job is to read the titles and descriptions Claude proposes and make sure they sound right.</p></div>
 
 <h2>What Google shows comes from your code</h2>
 <figure>
@@ -1092,7 +1292,7 @@ Sitemap: https://yourdomain.com/sitemap.xml</pre>
 <div class="tip"><strong>Real author, real dates</strong><p>Naming a real person with a real job and a page about them (link to your personal site or bio) is one of the clearest signals of expertise you can give Google. Show the same author and "Updated" date visibly on the page, not only in the code.</p></div>
 
 <h3>Prompt: do all of it at once</h3>
-<pre data-l="Prompt to your AI assistant">Add technical SEO to every page of this site, using https://yourdomain.com:
+<pre data-l="Type this into Claude Code">Add technical SEO to every page of this site, using https://yourdomain.com:
 1. Make each &lt;title&gt; unique, 50–60 characters, main phrase first, " | [Site name]" last.
 2. Add a 140–160 character meta description to each page.
 3. Add a canonical tag using the clean URL (no .html), plus og:title, og:description and og:type.
@@ -1129,7 +1329,7 @@ Show me a table of every page's new title and description so I can review them.<
   <li><b>Open Search Console</b>Go to <a href="https://search.google.com/search-console" rel="noopener">search.google.com/search-console</a> and sign in with your business Google account.</li>
   <li><b>Add a Domain property</b>Choose <em>Domain</em> (left box) and type <code>yourdomain.com</code> with no https or www. It covers every version of your site.</li>
   <li><b>Copy the TXT record</b>Google shows a value starting <code>google-site-verification=</code>.</li>
-  <li><b>Add it at your registrar</b>In the same DNS screen as module 9, add a record: Type <em>TXT</em>, Host <em>@</em>, Value = what you copied.</li>
+  <li><b>Add it to your domain's settings</b><em>Bought in Vercel:</em> vercel.com → <em>Domains</em> (top of your account) → click your domain → <em>DNS Records</em> → add a record with Name left empty (or <code>@</code>), Type <em>TXT</em>, Value = what you copied → <em>Add</em>.<br><em>Bought elsewhere:</em> your registrar's DNS screen from module 9 → add the same TXT record.</li>
   <li><b>Click Verify</b>If it fails, wait an hour and try again; DNS can be slow.</li>
 </ol>
 
@@ -1199,7 +1399,7 @@ Show me a table of every page's new title and description so I can review them.<
   <li><b>Group near-duplicate queries</b>"how to value multifamily property", "how to calculate multifamily value"... These belong on one strong page, not five thin ones.</li>
   <li><b>For each group: fix or create</b>If you have a page for it, improve its title, description and depth. If you don't, that's your next article.</li>
 </ol>
-<pre data-l="Prompt to your AI assistant">Here is my Search Console queries export: [paste the rows]. My site's pages are: [paste the list from sitemap.xml].
+<pre data-l="Type this into Claude Code">Here is my Search Console queries export: [paste the rows]. My site's pages are: [paste the list from sitemap.xml].
 1. Group the queries by search intent.
 2. For each group, tell me which existing page should rank for it, or say "new page needed".
 3. For existing pages with high impressions and low CTR, propose a new title (under 60 characters) and meta description (under 160) that match the queries more closely.
@@ -1364,7 +1564,7 @@ Show me a table of every page's new title and description so I can review them.<
 </div>
 
 <h3>Prompt: build your question bank</h3>
-<pre data-l="Prompt to your AI assistant">I'm a [your role] in [market] who represents owners (sellers) of [property type, e.g. industrial buildings: warehouses, flex, manufacturing].
+<pre data-l="Type this into Claude Code">I'm a [your role] in [market] who represents owners (sellers) of [property type, e.g. industrial buildings: warehouses, flex, manufacturing].
 Typical owners I work with: [e.g. owner-users who run their business from the building, long-time family owners, small investors].
 
 List 50 questions these OWNERS would type into Google before calling a broker. Write them in the owner's own plain words, not industry jargon.
@@ -1422,7 +1622,7 @@ Do not include questions a buyer or investor would ask. Mark any question that d
 </ol>
 
 <h3>The article prompt</h3>
-<pre data-l="Prompt to your AI assistant">Read BRAND.md and articles/[your first article].html (my article template).
+<pre data-l="Type this into Claude Code">Read BRAND.md and articles/[your first article].html (my article template).
 
 Write a new article as articles/[slug].html using exactly the same template, navbar, footer, styles and JSON-LD structure.
 
@@ -1495,7 +1695,7 @@ Then: add a card for it to articles.html in the right category, add its clean UR
 
 <h2>The reading-time popup</h2>
 <p>Show a short valuation offer a few seconds after someone starts reading an article, once per visit. Around 5 seconds works well; test what suits your readers. It's polite (one appearance, easy to close) and it catches readers at peak interest.</p>
-<pre data-l="Prompt to your AI assistant">On article pages only, add a popup that appears 5 seconds after the page loads, at most once per browser session (use sessionStorage).
+<pre data-l="Type this into Claude Code">On article pages only, add a popup that appears 5 seconds after the page loads, at most once per browser session (use sessionStorage).
 It offers a free, confidential valuation with one button linking to /#valuation and a "No thanks" link.
 Close on the X, on "No thanks", on Escape and on clicking the dark overlay. Style it to BRAND.md and make it fit a phone screen.</pre>
 <p>The heart of it is a few lines:</p>
@@ -1571,7 +1771,7 @@ Everything you share stays confidential.
   <li><b>New Formspree form</b>Create a second form so you can tell which site each lead came from.</li>
   <li><b>Repeat modules 7–11</b>New GitHub repository, new Vercel project, new domain, new Search Console property.</li>
 </ol>
-<pre data-l="Prompt to your AI assistant">This folder is a copy of my site [old name]. Turn it into [new name] for [new domain].
+<pre data-l="Type this into Claude Code">This folder is a copy of my site [old name]. Turn it into [new name] for [new domain].
 Read the updated BRAND.md. Keep the structure, styles, scripts and form logic.
 Rewrite every piece of text on index.html and articles.html for the new promise: "[new promise]".
 Change the form fields to suit [new audience]: [list fields].
